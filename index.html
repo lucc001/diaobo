@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>库存调拨系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 登录界面 -->
+        <div id="loginContainer" class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-store me-2"></i>库存调拨系统
+                </div>
+                <div class="login-body">
+                    <div class="mb-4">
+                        <label class="form-label fw-medium mb-2">选择账号类型</label>
+                        <div class="account-type-selector">
+                            <div class="account-type active" data-type="jinxiu" onclick="selectAccountType('jinxiu')">
+                                <i class="fas fa-store"></i>
+                                <span>锦绣账号</span>
+                            </div>
+                            <div class="account-type" data-type="super" onclick="selectAccountType('super')">
+                                <i class="fas fa-user-shield"></i>
+                                <span>超级账号</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3" id="superStoreSection" style="display: none;">
+                        <label class="form-label fw-medium mb-2">选择门店</label>
+                        <select class="form-select" id="superStoreSelect">
+                            <!-- 门店选项会动态生成 -->
+                        </select>
+                    </div>
+                    <button class="btn btn-primary w-100" onclick="login()">
+                        <i class="fas fa-sign-in-alt me-2"></i>登录系统
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主应用界面 -->
+        <div id="appContainer" class="d-none">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-store me-2"></i>库存调拨系统
+                                    <span class="badge bg-info ms-2 user-badge" id="currentStoreBadge">锦绣店</span>
+                                </div>
+                                <div>
+                                    <span class="me-3 text-light">欢迎, <span id="currentUser">超级账号</span></span>
+                                    <button class="btn btn-sm btn-outline-light" onclick="logout()">
+                                        <i class="fas fa-sign-out-alt me-1"></i>退出
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 步骤1: 选择调拨类型 -->
+                        <div id="step1" class="step-container active-step">
+                            <div class="d-flex flex-wrap justify-content-center">
+                                <div class="transfer-btn in" onclick="selectTransferType('in')">借进来</div>
+                                <div class="transfer-btn out" onclick="selectTransferType('out')">借出去</div>
+                            </div>
+                            <div class="mt-4 text-center">
+                                <button class="btn btn-outline-primary btn-lg" onclick="goToStep(5)"> 
+                                    <i class="fas fa-list me-2"></i>查看所有调拨记录 
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 步骤2: 选择对方门店 -->
+                        <div id="step2" class="step-container">
+                            <div id="storeList"></div>
+                            <div class="step-controls">
+                                <button class="btn btn-outline-secondary" onclick="goToStep(1)"> 
+                                    <i class="fas fa-arrow-left me-1"></i>上一步 
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 步骤3: 选择产品和数量 -->
+                        <div id="step3" class="step-container">
+                            <div class="step-title">选择产品和数量</div>
+                            <div id="productEntries"></div>
+                            <div class="add-product-btn-container">
+                                <div class="add-product-btn" onclick="addProductEntry()"> 
+                                    <i class="fas fa-plus me-2"></i>添加产品 
+                                </div>
+                            </div>
+                            <div class="step-controls">
+                                <button class="btn btn-outline-secondary" onclick="goToStep(2)"> 
+                                    <i class="fas fa-arrow-left me-1"></i>上一步 
+                                </button>
+                                <button class="btn btn-primary" onclick="completeTransfer()"> 
+                                    完成调拨 <i class="fas fa-check ms-1"></i> 
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 步骤4: 调拨完成 -->
+                        <div id="step4" class="step-container">
+                            <div class="transfer-success"> 
+                                <i class="fas fa-check-circle"></i>
+                                <h2 class="text-success mb-3">调拨成功!</h2>
+                                <p class="lead">库存调拨操作已完成</p>
+                            </div>
+                            <div class="summary-section">
+                                <div class="summary-title">调拨基本信息</div>
+                                <div class="table-responsive">
+                                    <table class="transfer-table">
+                                        <thead>
+                                            <tr>
+                                                <th class="transfer-id-hidden">调拨单号</th>
+                                                <th>调拨时间</th>
+                                                <th>调拨类型</th>
+                                                <th>调出门店</th>
+                                                <th>调入门店</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="transfer-id-hidden" id="transferIdCell">TR20230806-0001</td>
+                                                <td id="transferTimeCell">2023-08-06 14:30</td>
+                                                <td id="summaryTypeCell">借出</td>
+                                                <td id="summaryFromCell">锦绣店</td>
+                                                <td id="summaryToCell">美一城店</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="summary-section">
+                                <div class="summary-title">产品明细</div>
+                                <div class="table-responsive">
+                                    <table class="transfer-table">
+                                        <thead>
+                                            <tr>
+                                                <th>产品名称</th>
+                                                <th>数量</th>
+                                                <th>单位</th>
+                                                <th class="price-column">单价</th>
+                                                <th>小计</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="productSummaryTable">
+                                            <!-- 产品列表会动态生成 -->
+                                        </tbody>
+                                        <tfoot id="priceSummaryRow">
+                                            <!-- 总价行会动态生成 -->
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="transfer-actions">
+                                <button class="btn btn-primary" onclick="newTransfer()"> 
+                                    <i class="fas fa-plus me-1"></i>新建调拨 
+                                </button>
+                                <button class="btn btn-outline-primary" onclick="goToStep(5)"> 
+                                    <i class="fas fa-list me-1"></i>查看所有调拨记录 
+                                </button>
+                                <button class="btn export-btn" onclick="exportRecords()"> 
+                                    <i class="fas fa-file-export me-1"></i>导出记录 
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 步骤5: 调拨记录查看 -->
+                        <div id="step5" class="step-container">
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="step-title">所有调拨记录</div>
+        <div>
+            <button class="btn export-btn me-2" onclick="exportRecords()"> 
+                <i class="fas fa-file-export me-1"></i>导出记录 
+            </button>
+        </div>
+    </div>
+	<div class="batch-actions d-none" id="batchActions">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="selectAll" onchange="selectAllRecords(this.checked)">
+                    <label class="form-check-label fw-medium" for="selectAll">
+                        全选当前页面记录
+                    </label>
+                </div>
+            </div>
+            <div class="col-md-6 text-end">
+                <button class="btn btn-danger" onclick="batchDeleteRecords()">
+                    <i class="fas fa-trash me-1"></i>批量删除选中记录
+                </button>
+            </div>
+        </div>
+    </div>
+                            
+                            <!-- 价格管理区域（仅超级账号可见） -->
+                            <div id="priceManagementSection" class="price-management-container d-none">
+                                <div class="price-management-title">
+                                    <i class="fas fa-money-bill-wave me-2"></i>价格管理
+                                </div>
+                                <div class="unpriced-products-list" id="unpricedProductsList">
+                                    <!-- 未定价产品列表会动态生成 -->
+                                </div>
+                                <div class="price-sync-info">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    修改产品价格会自动应用到所有相同产品上
+                                </div>
+                            </div>
+                            
+                            <div class="filter-container">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label fw-medium mb-2">开始日期</label>
+                                        <input type="date" class="form-control" id="startDate"> 
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label fw-medium mb-2">结束日期</label>
+                                        <input type="date" class="form-control" id="endDate"> 
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label fw-medium mb-2">门店</label>
+                                        <select class="form-select" id="storeFilter">
+                                            <option value="">所有门店</option>
+                                            <!-- 门店选项会动态生成 -->
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-8 mb-3">
+                                        <label class="form-label fw-medium mb-2">产品</label>
+                                        <select class="form-select" id="productFilter">
+                                            <option value="">所有产品</option>
+                                            <!-- 产品选项会动态生成 -->
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3 d-flex align-items-end">
+                                        <button class="btn btn-primary w-100" onclick="applyFilters()"> 
+                                            <i class="fas fa-filter me-1"></i>应用筛选 
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="transfer-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="transfer-id-hidden">调拨单号</th>
+                                            <th>调拨时间</th>
+                                            <th>类型</th>
+                                            <th>调出门店</th>
+                                            <th>调入门店</th>
+                                            <th>产品</th>
+                                            <th>数量</th>
+                                            <th>单位</th>
+                                            <th class="price-column">单价</th>
+                                            <th>小计</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recordsTable">
+                                        <!-- 调拨记录会动态生成 -->
+                                    </tbody>
+                                    <tfoot id="totalPriceRow">
+                                        <!-- 总价行会动态生成 -->
+                                    </tfoot>
+                                </table>
+                            </div>
+                            <div class="step-controls">
+                                <button class="btn btn-outline-secondary" onclick="goToStep(1)"> 
+                                    <i class="fas fa-arrow-left me-1"></i>返回首页 
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+	
+</body>
+</html>

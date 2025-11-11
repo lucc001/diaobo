@@ -1,0 +1,9 @@
+[
+    {"id": 1, "name": "小黄鸭", "unit": "斤", "regularPrice": 25.5, "externalPrice": 30.0, "isExternal": false},
+    {"id": 2, "name": "600ml高透杯", "unit": "个", "regularPrice": 45.0, "externalPrice": 52.0, "isExternal": false},
+    {"id": 3, "name": "500ml高透杯", "unit": "个", "regularPrice": 22.0, "externalPrice": 26.0, "isExternal": false},
+    {"id": 4, "name": "果糖25kg", "unit": "桶", "regularPrice": 15.8, "externalPrice": 18.5, "isExternal": false},
+    {"id": 5, "name": "红茶", "unit": "包", "regularPrice": 68.0, "externalPrice": 75.0, "isExternal": true},
+    {"id": 6, "name": "鸭屎香", "unit": "包", "regularPrice": 38.5, "externalPrice": 42.0, "isExternal": false},
+    {"id": 7, "name": "茉莉花茶", "unit": "包", "regularPrice": 88.0, "externalPrice": 95.0, "isExternal": true}
+]

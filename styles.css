@@ -1,0 +1,854 @@
+:root {
+    --primary: #4361ee;
+    --secondary: #3f37c9;
+    --success: #4cc9f0;
+    --light: #f8f9fa;
+    --dark: #212529;
+    --warning: #ff9e00;
+    --danger: #e63946;
+}
+
+body {
+    background: linear-gradient(135deg, #f0f4ff 0%, #e6e9ff 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 20px;
+}
+
+/* 登录界面样式 */
+.login-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.login-card {
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(67, 97, 238, 0.15);
+    border: none;
+    overflow: hidden;
+    background: white;
+}
+
+.login-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.login-body {
+    padding: 30px;
+}
+
+.account-type-selector {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.account-type {
+    flex: 1;
+    text-align: center;
+    padding: 20px 10px;
+    border: 2px solid #dee2e6;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.account-type.active {
+    border-color: var(--primary);
+    background-color: rgba(67, 97, 238, 0.05);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+.account-type i {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.account-type span {
+    display: block;
+    font-weight: 500;
+}
+
+/* 主应用样式 */
+.card {
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(67, 97, 238, 0.15);
+    border: none;
+    overflow: hidden;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 15px 20px;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border: none;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+}
+
+.step-container {
+    display: none;
+    padding: 30px;
+    min-height: 400px;
+}
+
+.active-step {
+    display: block;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.transfer-btn {
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    color: white;
+    font-weight: bold;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin: 15px;
+}
+
+.transfer-btn.in {
+    background: linear-gradient(135deg, #38b000 0%, #2d7a0f 100%);
+}
+
+.transfer-btn.out {
+    background: linear-gradient(135deg, #f72585 0%, #b5179e 100%);
+}
+
+.transfer-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.store-card {
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: white;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.store-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.store-card.selected {
+    border-color: var(--primary);
+    background-color: rgba(67, 97, 238, 0.05);
+}
+
+.autocomplete-container {
+    position: relative;
+}
+
+.autocomplete-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 0 0 8px 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.product-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    justify-content: space-between;
+}
+
+.product-item:hover,
+.product-item.selected {
+    background-color: #f0f7ff;
+}
+
+.unit-badge {
+    background-color: #e6f7ff;
+    color: var(--primary);
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.step-title {
+    color: var(--secondary);
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 1.3rem;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f4ff;
+}
+
+.step-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.add-product-btn-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+.add-product-btn {
+    background-color: var(--primary);
+    color: white;
+    border-radius: 8px;
+    padding: 8px 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.add-product-btn:hover {
+    background-color: #2667d0;
+}
+
+.summary-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.summary-value {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.product-list {
+    max-height: 250px;
+    overflow-y: auto;
+    margin: 15px 0;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #f9fbfd;
+}
+
+.transfer-success {
+    text-align: center;
+    padding: 30px 0;
+}
+
+.transfer-success i {
+    font-size: 4rem;
+    color: #38b000;
+    margin-bottom: 20px;
+}
+
+.transfer-details {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.transfer-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.delete-product-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #ff6b6b;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.delete-product-btn:hover {
+    opacity: 1;
+}
+
+.unit-hint {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-top: 5px;
+}
+
+.mobile-optimized-input {
+    font-size: 16px;
+}
+
+.date-range-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.date-range-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-range-label {
+    min-width: 60px;
+    font-weight: 500;
+}
+
+.date-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.date-range-divider {
+    text-align: center;
+    padding: 5px 0;
+    font-weight: 500;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    background: white;
+}
+
+.transfer-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.transfer-table th {
+    background-color: #f0f7ff;
+    color: var(--primary);
+    font-weight: 600;
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.transfer-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eef0f4;
+}
+
+.transfer-table tr:last-child td {
+    border-bottom: none;
+}
+
+.transfer-table tr:hover td {
+    background-color: #f8f9ff;
+}
+
+.filter-container {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.filter-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filter-btn {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+.no-records {
+    text-align: center;
+    padding: 30px;
+    color: #6c757d;
+}
+
+.record-details {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.record-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.product-input-container {
+    position: relative;
+}
+
+.unit-display {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #eef2ff;
+    padding: 4px 10px;
+    border-radius: 15px;
+    color: var(--primary);
+    font-size: 0.9rem;
+}
+
+.product-row {
+    margin-bottom: 20px;
+}
+
+.summary-section {
+    margin-bottom: 30px;
+}
+
+.summary-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f4ff;
+}
+
+.price-column {
+    text-align: right;
+    min-width: 100px;
+}
+
+.price-input {
+    text-align: right;
+    padding-right: 30px;
+}
+
+.price-cell {
+    text-align: right;
+    font-weight: 500;
+}
+
+.total-price-cell {
+    text-align: right;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.external-product-badge {
+    background-color: #fff8e6;
+    color: #e67700;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+}
+
+.external-check {
+    margin-top: 10px;
+}
+
+.export-btn {
+    background: linear-gradient(135deg, #38b000 0%, #2d7a0f 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.export-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(56, 176, 0, 0.3);
+}
+
+.user-badge {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 0.9rem;
+}
+
+.price-hint {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+@media (min-width: 576px) {
+    .date-range-container {
+        flex-direction: row;
+        align-items: center;
+    }
+    .date-range-divider {
+        padding: 0 10px;
+    }
+    .transfer-actions {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+.error-message {
+    color: var(--danger);
+    font-size: 0.9rem;
+    margin-top: 5px;
+    display: none;
+}
+
+.message-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    min-width: 300px;
+}
+
+.transfer-id-hidden {
+    display: none;
+}
+
+.price-management-container {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.price-management-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f4ff;
+}
+
+.unpriced-products-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.unpriced-product-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.unpriced-product-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.unpriced-product-name {
+    font-weight: 500;
+}
+
+.unpriced-product-unit {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.unpriced-product-price-input {
+    width: 120px;
+    text-align: right;
+}
+
+.editable-price {
+    background-color: #fff8e6;
+    border: 1px solid #ffd166;
+    border-radius: 4px;
+    padding: 4px 8px;
+    text-align: right;
+    width: 100px;
+    transition: all 0.2s;
+}
+
+.editable-price:focus {
+    background-color: white;
+    border-color: var(--primary);
+    outline: none;
+}
+
+.price-update-btn {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.price-update-btn:hover {
+    background-color: var(--secondary);
+}
+
+.price-sync-info {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-top: 10px;
+    font-style: italic;
+}
+/* 之前的CSS保持不变，只添加新的样式 */
+
+/* 隐藏普通账号的价格列 */
+.price-column.hidden,
+.price-cell.hidden,
+.total-price-cell.hidden {
+    display: none;
+}
+
+/* 外采价格输入框样式 */
+.external-price-input {
+    background-color: #fff8e6;
+    border: 1px solid #ffd166;
+}
+
+.external-price-input:focus {
+    background-color: white;
+    border-color: var(--primary);
+    outline: none;
+}
+/* 添加操作按钮样式 */
+.action-buttons {
+    white-space: nowrap;
+    text-align: center;
+}
+
+.action-buttons .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+/* 增强表格样式 */
+.transfer-table th:last-child,
+.transfer-table td:last-child {
+    text-align: center;
+    min-width: 100px;
+}
+
+/* 错误状态样式 */
+.input-error {
+    border-color: #e63946 !important;
+    box-shadow: 0 0 0 0.2rem rgba(230, 57, 70, 0.25) !important;
+}
+
+.error-message {
+    color: #e63946;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: none;
+}
+
+/* 确认对话框样式 */
+.confirm-dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.confirm-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+
+.confirm-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+/* 操作按钮样式 */
+.action-buttons {
+    white-space: nowrap;
+    text-align: center;
+    min-width: 120px;
+}
+
+.action-buttons .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    margin: 0 2px;
+}
+
+/* 批量操作区域 */
+.batch-actions {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--primary);
+}
+
+.batch-actions .form-check {
+    margin-bottom: 10px;
+}
+
+/* 编辑模式提示 */
+.edit-mode-hint {
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    color: #856404;
+}
+
+.edit-mode-hint i {
+    color: #f39c12;
+}
+
+/* 表格行选择 */
+.record-checkbox {
+    width: 20px;
+    height: 20px;
+}
+
+/* 调拨单号显示 */
+.transfer-id-small {
+    font-size: 0.75rem;
+    color: #6c757d;
+    font-family: monospace;
+}
+
+/* 步骤3编辑模式特殊样式 */
+.edit-mode .transfer-btn,
+.edit-mode .store-card {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.edit-mode .step-title::after {
+    content: " (编辑模式)";
+    color: var(--warning);
+    font-size: 0.9em;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .action-buttons {
+        min-width: 100px;
+    }
+    
+    .action-buttons .btn {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.8rem;
+    }
+    
+    .batch-actions {
+        padding: 10px;
+    }
+}
